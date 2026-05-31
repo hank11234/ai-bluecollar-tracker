@@ -1,7 +1,9 @@
 # ============================================================
-#  AI-in-Blue-Collar-Work Tracker — source & scoring config
+#  AI-in-Agriculture Tracker — source & scoring config
+#  Focused on AI / automation expanding into the AGRICULTURE industry
+#  (precision ag, autonomous machinery, robotic harvesting, drones,
+#   livestock automation, crop/soil AI, farm labor).
 #  EDIT THIS FILE to change what gets collected and how it's scored.
-#  Nothing here requires code changes.
 # ============================================================
 
 # How many items to pull per source query (overridable with `collect.py --limit`)
@@ -11,53 +13,59 @@ sources:
   # ---- GitHub: keyword searches, sorted by stars (recently pushed) ----
   github:
     queries:
-      - "construction robotics"
-      - "warehouse automation"
       - "agricultural robotics"
-      - "autonomous vehicle"
-      - "robotic manipulation"
-      - "industrial automation AI"
+      - "precision agriculture"
+      - "crop detection deep learning"
+      - "plant disease detection"
+      - "autonomous tractor"
+      - "agriculture computer vision"
+      - "farm automation"
+      - "agtech machine learning"
     # only keep repos pushed within this many days (freshness for "trending")
     pushed_within_days: 365
 
-  # ---- Reddit: public top posts from each subreddit ----
+  # ---- Reddit: public RSS feeds from each subreddit ----
   reddit:
     subreddits:
-      - automation
+      - farming
+      - agriculture
+      - precisionag
+      - agritech
+      - Agronomy
+      - Homesteading
+      - ranching
+      - dairy
+      - Cattle
+      - tractors
+      - drones
       - robotics
-      - singularity
-      - Construction
-      - skilledtrades
-      - Tradesmen
-      - manufacturing
-      - logistics
-      - selfdrivingcars
-      - Welding
-      - HVAC
-      - Trucking
     timeframe: month   # one of: hour, day, week, month, year, all
 
   # ---- YouTube: search queries (metadata via yt-dlp, no API key) ----
   youtube:
     queries:
-      - "AI construction robot"
-      - "warehouse automation robot"
-      - "AI welding automation"
-      - "autonomous trucking"
-      - "robots replacing trades jobs"
-      - "AI manufacturing automation"
+      - "AI agriculture robot"
+      - "autonomous tractor"
+      - "precision agriculture technology"
+      - "agricultural drone spraying"
+      - "robotic fruit harvesting"
+      - "AI crop monitoring"
+      - "automated weeding robot"
+      - "smart farming AI"
 
-  # ---- Newsletters / blogs: RSS feeds ----
+  # ---- Newsletters / blogs: RSS feeds (agriculture / agtech) ----
   newsletters:
     feeds:
+      - name: "AgFunderNews"
+        url: "https://agfundernews.com/feed"
+      - name: "PrecisionAg / Global AgTech"
+        url: "https://www.globalagtechinitiative.com/feed/"
+      - name: "Future Farming"
+        url: "https://www.futurefarming.com/feed/"
+      - name: "Modern Farmer"
+        url: "https://modernfarmer.com/feed/"
       - name: "The Robot Report"
         url: "https://www.therobotreport.com/feed/"
-      - name: "IEEE Spectrum - Robotics"
-        url: "https://spectrum.ieee.org/feeds/topic/robotics.rss"
-      - name: "MIT Technology Review - AI"
-        url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
-      - name: "The Verge"
-        url: "https://www.theverge.com/rss/index.xml"
       # --- ADD YOUR OWN FEEDS BELOW (copy the name/url pattern) ---
       # - name: "My Newsletter"
       #   url: "https://example.com/feed.xml"
@@ -68,113 +76,125 @@ sources:
 #  Matching is case-insensitive substring on title + description.
 # ============================================================
 categories:
-  "Robotics & Automation":
-    - robot
-    - automation
-    - automa
-    - cobot
-    - manipulation
-    - actuator
-    - autonomous system
-  "Construction & Trades":
-    - construction
-    - bricklay
-    - mason
-    - plumb
-    - electrician
-    - hvac
-    - welding
-    - welder
-    - carpent
-    - jobsite
-    - tradesperson
-    - skilled trade
-  "Manufacturing & Warehousing":
-    - manufactur
-    - factory
-    - assembly line
-    - warehouse
-    - fulfillment
-    - palletiz
-    - industrial
-  "Logistics & Autonomous Vehicles":
-    - logistics
-    - delivery
-    - autonomous truck
+  "Precision Agriculture & Sensing":
+    - precision ag
+    - precision farming
+    - soil
+    - yield map
+    - variable rate
+    - sensor
+    - remote sensing
+    - ndvi
+    - satellite
+    - field map
+  "Autonomous Machinery & Tractors":
+    - autonomous tractor
+    - driverless
     - self-driving
     - self driving
-    - trucking
-    - last mile
-    - drone deliver
-  "Agriculture":
-    - agricultur
-    - farm
+    - autosteer
+    - auto-steer
+    - gps guidance
+    - autonomous machinery
+    - robotic tractor
+  "Robotic Harvesting & Picking":
     - harvest
+    - picking
+    - picker
+    - fruit robot
+    - strawberry
+    - apple pick
+    - end effector
+    - gripper
+    - selective harvest
+  "Drones & Aerial Imaging":
+    - drone
+    - uav
+    - aerial
+    - spraying
+    - crop dusting
+    - aerial imaging
+    - multispectral
+  "Crop & Soil AI":
     - crop
-    - agtech
-  "Field Service & Maintenance":
-    - inspection
-    - maintenance
-    - field service
-    - repair
-    - predictive maintenance
-    - sensor
-  "Labor, Jobs & Policy":
-    - job
-    - labor
-    - labour
+    - weed
+    - weeding
+    - plant disease
+    - pest
+    - phenotyp
+    - seed
+    - irrigation
+    - fertiliz
+    - agronomy
+    - computer vision
+  "Livestock & Dairy Automation":
+    - livestock
+    - dairy
+    - cattle
+    - cow
+    - milking
+    - poultry
+    - herd
+    - animal monitoring
+    - barn
+  "Farm Labor & Workforce":
+    - farm labor
+    - farm labour
+    - farmworker
+    - farm worker
+    - labor shortage
+    - migrant
     - workforce
-    - union
-    - wage
-    - displac
-    - reskill
-    - policy
-    - employment
-  "Tools & Tutorials":
-    - tutorial
-    - how to
-    - guide
-    - getting started
+    - wages
+    - h-2a
+  "AgTech Tools & Platforms":
+    - agtech
+    - platform
     - sdk
-    - library
+    - api
+    - dataset
     - framework
-    - demo
+    - software
+    - tutorial
+    - getting started
 
 # Keywords used to score how relevant an item is to the THEME
-# (AI/automation intersecting blue-collar / physical work).
+# (AI / automation intersecting the AGRICULTURE industry).
 relevance_keywords:
   ai_terms:
     - ai
     - artificial intelligence
     - machine learning
     - ml
+    - deep learning
     - neural
     - automation
     - automate
     - robot
     - autonomous
     - computer vision
+    - drone
   bluecollar_terms:
-    - blue collar
-    - blue-collar
-    - trade
-    - construction
-    - manufactur
-    - warehouse
-    - factory
-    - welding
-    - plumb
-    - electrician
-    - hvac
-    - logistics
-    - trucking
     - agricultur
     - farm
-    - labor
-    - worker
-    - jobsite
-    - physical work
-    - manual
+    - farming
+    - crop
+    - harvest
+    - tractor
+    - soil
+    - irrigation
+    - livestock
+    - dairy
+    - cattle
+    - orchard
+    - vineyard
+    - greenhouse
+    - agronomy
+    - agtech
+    - field
+    - planting
+    - weed
+    - yield
 
 # ============================================================
 #  Quality score weights (0..1, should roughly sum to 1).

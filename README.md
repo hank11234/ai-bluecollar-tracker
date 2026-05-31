@@ -1,10 +1,15 @@
-# AI × Blue-Collar Work — Intelligence Tracker
+# AI in Agriculture — Intelligence Tracker
 
-Collects signals about AI/automation expanding into blue-collar and
-skilled-trades work from **GitHub, Reddit, YouTube, and newsletters**, stores
-them in one SQLite database with **categories, quality scores, and source
-metadata**, and presents them in a **Streamlit dashboard** with filtering and
-full-text search.
+Collects signals about AI/automation expanding into the **agriculture
+industry** (precision ag, autonomous machinery, robotic harvesting, drones,
+livestock/dairy automation, crop & soil AI, farm labor) from **GitHub, Reddit,
+YouTube, and newsletters**, stores them in one SQLite database with
+**categories, quality scores, and source metadata**, and presents them in a
+**Streamlit dashboard** with filtering and full-text search.
+
+> Focus is set entirely in [`config.yaml`](config.yaml) (sources, category
+> keywords, relevance keywords). Point it at a different domain by editing that
+> file — no code changes needed.
 
 Built to run with **no API keys** — every collector uses a public/no-key path.
 Optional keys (in `.env`) only raise rate limits.

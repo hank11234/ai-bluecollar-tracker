@@ -1,4 +1,4 @@
-"""Streamlit dashboard for the AI-in-blue-collar tracker.
+"""Streamlit dashboard for the AI-in-agriculture tracker.
 
 Run with:  streamlit run dashboard.py
 
@@ -19,7 +19,7 @@ import streamlit as st
 
 import db
 
-st.set_page_config(page_title="AI × Blue-Collar Work Tracker", layout="wide")
+st.set_page_config(page_title="AI in Agriculture Tracker", layout="wide")
 
 STOPWORDS = set("""
 a an the of to in on for and or with from by at as is are be this that it its
@@ -103,7 +103,7 @@ def trending_terms(df: pd.DataFrame, top_n: int = 20) -> pd.DataFrame:
 # ----------------------------- Load -----------------------------
 df = load_items()
 
-st.title("🛠️ AI × Blue-Collar Work — Intelligence Tracker")
+st.title("AI in Agriculture — Intelligence Tracker")
 
 if df.empty:
     st.warning("No data yet. Run `python collect.py` first to populate the database.")
@@ -112,7 +112,7 @@ if df.empty:
 # --------------------------- Sidebar ----------------------------
 st.sidebar.header("Filters")
 
-search_query = st.sidebar.text_input("🔎 Search (full-text)", "")
+search_query = st.sidebar.text_input("Search (full-text)", "")
 
 all_sources = sorted(df["source_type"].dropna().unique().tolist())
 sel_sources = st.sidebar.multiselect("Source type", all_sources, default=all_sources)
@@ -220,7 +220,7 @@ with c4:
     st.dataframe(avg_by_src.rename("avg quality"), use_container_width=True)
 
 # --------------------------- Timeline ---------------------------
-st.subheader("📅 What's new — timeline")
+st.subheader("What's new — timeline")
 timeline = fdf.dropna(subset=["published_dt"]).copy()
 if not timeline.empty:
     timeline["week"] = (
@@ -258,7 +258,7 @@ st.dataframe(
 )
 
 st.download_button(
-    "⬇️ Download filtered results (CSV)",
+    "Download filtered results (CSV)",
     data=view.to_csv(index=False).encode("utf-8"),
     file_name="ai_bluecollar_items.csv",
     mime="text/csv",
