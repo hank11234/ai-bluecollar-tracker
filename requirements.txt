@@ -1,0 +1,8 @@
+requests>=2.31
+feedparser>=6.0
+yt-dlp>=2024.1.0
+streamlit>=1.30
+pandas>=2.0
+altair>=5.0
+PyYAML>=6.0
+python-dotenv>=1.0

@@ -1,0 +1,14 @@
+# Local data & secrets — never commit these
+tracker.db
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db

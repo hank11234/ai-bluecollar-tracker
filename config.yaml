@@ -1,0 +1,190 @@
+# ============================================================
+#  AI-in-Blue-Collar-Work Tracker — source & scoring config
+#  EDIT THIS FILE to change what gets collected and how it's scored.
+#  Nothing here requires code changes.
+# ============================================================
+
+# How many items to pull per source query (overridable with `collect.py --limit`)
+default_limit: 25
+
+sources:
+  # ---- GitHub: keyword searches, sorted by stars (recently pushed) ----
+  github:
+    queries:
+      - "construction robotics"
+      - "warehouse automation"
+      - "agricultural robotics"
+      - "autonomous vehicle"
+      - "robotic manipulation"
+      - "industrial automation AI"
+    # only keep repos pushed within this many days (freshness for "trending")
+    pushed_within_days: 365
+
+  # ---- Reddit: public top posts from each subreddit ----
+  reddit:
+    subreddits:
+      - automation
+      - robotics
+      - singularity
+      - Construction
+      - skilledtrades
+      - Tradesmen
+      - manufacturing
+      - logistics
+      - selfdrivingcars
+      - Welding
+      - HVAC
+      - Trucking
+    timeframe: month   # one of: hour, day, week, month, year, all
+
+  # ---- YouTube: search queries (metadata via yt-dlp, no API key) ----
+  youtube:
+    queries:
+      - "AI construction robot"
+      - "warehouse automation robot"
+      - "AI welding automation"
+      - "autonomous trucking"
+      - "robots replacing trades jobs"
+      - "AI manufacturing automation"
+
+  # ---- Newsletters / blogs: RSS feeds ----
+  newsletters:
+    feeds:
+      - name: "The Robot Report"
+        url: "https://www.therobotreport.com/feed/"
+      - name: "IEEE Spectrum - Robotics"
+        url: "https://spectrum.ieee.org/feeds/topic/robotics.rss"
+      - name: "MIT Technology Review - AI"
+        url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+      - name: "The Verge"
+        url: "https://www.theverge.com/rss/index.xml"
+      # --- ADD YOUR OWN FEEDS BELOW (copy the name/url pattern) ---
+      # - name: "My Newsletter"
+      #   url: "https://example.com/feed.xml"
+
+# ============================================================
+#  Categories: each item is tagged with the category whose
+#  keywords it matches most. Extra matching categories become tags.
+#  Matching is case-insensitive substring on title + description.
+# ============================================================
+categories:
+  "Robotics & Automation":
+    - robot
+    - automation
+    - automa
+    - cobot
+    - manipulation
+    - actuator
+    - autonomous system
+  "Construction & Trades":
+    - construction
+    - bricklay
+    - mason
+    - plumb
+    - electrician
+    - hvac
+    - welding
+    - welder
+    - carpent
+    - jobsite
+    - tradesperson
+    - skilled trade
+  "Manufacturing & Warehousing":
+    - manufactur
+    - factory
+    - assembly line
+    - warehouse
+    - fulfillment
+    - palletiz
+    - industrial
+  "Logistics & Autonomous Vehicles":
+    - logistics
+    - delivery
+    - autonomous truck
+    - self-driving
+    - self driving
+    - trucking
+    - last mile
+    - drone deliver
+  "Agriculture":
+    - agricultur
+    - farm
+    - harvest
+    - crop
+    - agtech
+  "Field Service & Maintenance":
+    - inspection
+    - maintenance
+    - field service
+    - repair
+    - predictive maintenance
+    - sensor
+  "Labor, Jobs & Policy":
+    - job
+    - labor
+    - labour
+    - workforce
+    - union
+    - wage
+    - displac
+    - reskill
+    - policy
+    - employment
+  "Tools & Tutorials":
+    - tutorial
+    - how to
+    - guide
+    - getting started
+    - sdk
+    - library
+    - framework
+    - demo
+
+# Keywords used to score how relevant an item is to the THEME
+# (AI/automation intersecting blue-collar / physical work).
+relevance_keywords:
+  ai_terms:
+    - ai
+    - artificial intelligence
+    - machine learning
+    - ml
+    - neural
+    - automation
+    - automate
+    - robot
+    - autonomous
+    - computer vision
+  bluecollar_terms:
+    - blue collar
+    - blue-collar
+    - trade
+    - construction
+    - manufactur
+    - warehouse
+    - factory
+    - welding
+    - plumb
+    - electrician
+    - hvac
+    - logistics
+    - trucking
+    - agricultur
+    - farm
+    - labor
+    - worker
+    - jobsite
+    - physical work
+    - manual
+
+# ============================================================
+#  Quality score weights (0..1, should roughly sum to 1).
+#  quality_score = 100 * (w_engagement*E + w_relevance*R
+#                         + w_recency*T + w_completeness*C)
+# ============================================================
+scoring:
+  weights:
+    engagement: 0.40
+    relevance: 0.30
+    recency: 0.20
+    completeness: 0.10
+  recency_halflife_days: 45   # recency component decays to ~0.5 at this age
